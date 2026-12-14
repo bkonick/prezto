@@ -40,13 +40,6 @@ eval "$(jenv init -)"
 # rbenv
 eval "$(rbenv init -)"
 
-# Chef
-export CHEF_GENERATOR_PATH="$HOME/workspace/chef/cookbooks/code_generator"
-export CHEF_LICENSE="accept"
-
-# vault
-export VAULT_ADDR="https://vault.example.com:8200"
-
 # aliases
 alias fixdns='sudo killall -HUP mDNSResponder;sudo killall mDNSResponderHelper;sudo dscacheutil -flushcache'
 
@@ -75,5 +68,8 @@ test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell
 eval "$(/opt/homebrew/bin/brew shellenv)"
 export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS="1"
 
-export TFE_ADDRESS="app.terraform.io"
-export TFE_TOKEN=$(jq -r '.credentials."app.terraform.io".token' ~/.terraform.d/credentials.tfrc.json)
+autoload -U +X bashcompinit && bashcompinit
+complete -o nospace -C /opt/homebrew/bin/terraform terraform
+
+# Machine-specific settings, not tracked in this repo
+[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
